@@ -17,3 +17,10 @@ def caesar_encrypt(plaintext: str, shift: str) -> str:
 def caesar_decrypt(ciphertext: str, shift: str) -> str:
     shift = int(shift)
     return caesar_encrypt(ciphertext, -shift)
+
+def otp_encrypt(message, key):
+   encrypted_message = ""
+   for i in range(len(message)):
+      char = chr((ord(message[i]) + ord(key[i])) % 26 + 65)
+      encrypted_message += char
+   return encrypted_message
