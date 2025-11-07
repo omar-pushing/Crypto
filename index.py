@@ -58,6 +58,7 @@ def caesarDecrypt():
     return jsonify({"data": decrypted})
 
 
+# OTP encrypt
 @app.route("/otpEncrypt", methods=["POST"])
 def otpEncrypt():
     data: dict = request.get_json()
