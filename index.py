@@ -71,7 +71,7 @@ def hillEncrypt():
     key = str(data.get('key'))
     encrypted = hill_encrypt(text , key)
     return jsonify({"data":encrypted})   
-    
+    #
     
 @app.route('/hillDecrypt' , methods=['POST'])
 def hillDecrypt():
