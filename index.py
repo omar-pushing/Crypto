@@ -4,31 +4,31 @@ from help import *
 app = Flask(__name__)
 
 
-# Home
-@app.route("/", methods=["GET"])
+@app.route('/' , methods=['GET'])
 def home():
-    return jsonify({"message": "This is a GET request"})
+    return jsonify({"message": "This is a GET request"}) 
 
 
-# caesar encrypt
-@app.route("/caesarEncrypt", methods=["POST"])
+
+
+@app.route('/caesarEncrypt', methods=['POST'])
 def caesarEncrypt():
     try:
-        data: dict = request.get_json()
+        data = request.get_json()
 
         if not data:
             return jsonify({"error": "Missing JSON body"}), 400
 
-        text: str = data.get("text")
-        key: str = data.get("key")
+        text = data.get('text')
+        key = data.get('key')
 
         if text is None or key is None:
             return jsonify({"error": "Both 'text' and 'key' are required"}), 400
 
-        if not key.isdigit():
+        if not str(key).isdigit():
             return jsonify({"error": "Key must be a number for Caesar cipher"}), 400
 
-        encrypted = caesar_encrypt(text, key)
+        encrypted = caesar_encrypt(text, str(key))
 
         return jsonify({"data": encrypted}), 200
 
@@ -36,45 +36,95 @@ def caesarEncrypt():
         return jsonify({"error": f"Internal server error: {str(e)}"}), 500
 
 
-# caesar decrypt
-@app.route("/caesarDecrypt", methods=["POST"])
+@app.route('/caesarDecrypt' , methods=['POST'])
 def caesarDecrypt():
-    data: dict = request.get_json()
-
-    if not data:
-        return jsonify({"error": "Missing JSON body"}), 400
-
-    text = data.get("text")
-    key = str(data.get("key"))
-
-    if text is None or key is None:
-        return jsonify({"error": "Both 'text' and 'key' are required"}), 400
-
-    if not key.isdigit():
-        return jsonify({"error": "Key must be a number for Caesar cipher"}), 400
-
-    decrypted = caesar_decrypt(text, key)
-
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    decrypted = caesar_decrypt(text , key)
+    
     return jsonify({"data": decrypted})
 
 
-# OTP encrypt
-@app.route("/otpEncrypt", methods=["POST"])
+@app.route('/otpEncrypt' , methods=['POST'])
 def otpEncrypt():
-    data: dict = request.get_json()
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    encrypted = otp_encrypt(text , key)
+    return jsonify({"data":encrypted})
+    
 
-    if not data:
-        return jsonify({"error": "Missing JSON body"}), 400
+@app.route('/otpDecrypt' , methods=['POST'])
+def otpDecrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    decrypted = otp_decrypt(text , key)
+    return jsonify({"data":decrypted})
+    
+    
+@app.route('/hillEncrypt' , methods=['POST'])
+def hillEncrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    encrypted = hill_encrypt(text , key)
+    return jsonify({"data":encrypted})   
+    
+    
+@app.route('/hillDecrypt' , methods=['POST'])
+def hillDecrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    decrypted = hill_decrypt(text , key)
+    return jsonify({"data":decrypted})
 
-    text = data.get("text")
-    key = str(data.get("key"))
 
-    if text is None or key is None:
-        return jsonify({"error": "Both 'text' and 'key' are required"}), 400
+@app.route('/vigenereEncrypt' , methods=['POST'])
+def vigenereEncrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    if not key.isalpha():
+        return jsonify({"data": "Vigenere key must contain letters only."}), 400
+    else:
+        encrypted = vigenere_encrypt(text , key)
+        return jsonify({"data":encrypted})
 
-    if not key.isdigit():
-        return jsonify({"error": "Key must be a number for Caesar cipher"}), 400
+@app.route('/vigenereDecrypt' , methods=['POST'])
+def vigenereDecrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    if not key.isalpha():
+        return jsonify({"data": "Vigenere key must contain letters only."}), 400
+    else:
+        decrypted = vigenere_decrypt(text , key)
+        return jsonify({"data":decrypted})
+    
+@app.route('/aesEncrypt' , methods=['POST'])
+def aesEncrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    encrypted = aes_encrypt(text , key)
+    return jsonify({"data":encrypted})
 
-    encrypted = otp_encrypt(text, key)
 
-    return jsonify({"data": encrypted})
+@app.route('/aesDecrypt' , methods=['POST'])
+def aesDecrypt():
+    data = request.get_json()
+    text = data.get('text')
+    if(not(text.startswith('[') and text.endswith(']'))):
+        return jsonify({"data": "text must be a list of integers."}), 400
+    key = str(data.get('key'))
+    if isinstance(text, str):
+        text = [int(x) for x in text.replace('[', '').replace(']', '').split(',') if x.strip()]
+
+    decrypted = aes_decrypt(text, key)
+    return jsonify({"data": decrypted})
+
+if __name__ == '__main__':
+    app.run(debug=True)
