@@ -213,6 +213,8 @@ def substitution_encrypt(plaintext, sub_table):
 
 
 def substitution_decrypt(ciphertext, sub_table):
+    if type(sub_table) == str:
+        sub_table = {char: sub_table[i] for i, char in enumerate(sub_table)}
     inv_table = {v: k for k, v in sub_table.items()}
     plaintext = ""
     for char in ciphertext:

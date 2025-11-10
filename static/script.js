@@ -145,7 +145,7 @@ const CHALLENGES = [
     difficulty: "Medium",
     points: 250,
     cipher: "vigenere",
-    encrypted: "LXFOP XEFZP",
+    encrypted: "LXFOPV XARNJ",
     solution: "ATTACK TODAY",
     solutionKey: "LEMON",
     category: "Fundamental Decryption",

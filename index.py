@@ -125,5 +125,24 @@ def aesDecrypt():
     decrypted = aes_decrypt(text, key)
     return jsonify({"data": decrypted})
 
+# Solve challanges
+@app.route('/verifyChallenge' , methods=['POST'])
+def verifyChallenge():
+    data = request.get_json()
+    x = data.get('solutionKey')
+    y = data.get('userInput')
+    alg = data.get('cipher')
+    if alg == "securehash":
+        x = data.get("solution")
+        return jsonify({
+        "decryptedText" : data["solutionKey"] if x == y else "",
+        "success": x == y
+        })
+
+    return jsonify({
+        "decryptedText" : data["solution"] if x == y else "",
+        "success": x == y
+    })
+
 if __name__ == '__main__':
     app.run(debug=True)

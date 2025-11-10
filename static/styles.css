@@ -183,6 +183,7 @@ body {
 
 .btn-primary {
   background: #7c3aed;
+  color: white;
 }
 
 .btn-primary:hover {
@@ -191,6 +192,7 @@ body {
 
 .btn-secondary {
   background: #db2777;
+  color: white;
 }
 
 .btn-secondary:hover {
@@ -525,6 +527,7 @@ input:focus {
 
 .btn-encrypt {
   background: #7c3aed;
+  color: white;
 }
 
 .btn-encrypt:hover:not(:disabled) {
@@ -533,6 +536,7 @@ input:focus {
 
 .btn-decrypt {
   background: #db2777;
+  color: white;
 }
 
 .btn-decrypt:hover:not(:disabled) {
