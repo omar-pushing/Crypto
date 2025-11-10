@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CipherVault - Master the Art of Cryptography</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="header-left">
+          <button id="menuToggle" class="menu-toggle">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <svg
+            class="logo-icon"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <h1 class="logo-text">CipherVault</h1>
+        </div>
+        <nav class="nav-desktop">
+          <button data-tab="home" class="nav-btn active">Home</button>
+          <button data-tab="tools" class="nav-btn">Cipher Tools</button>
+          <button data-tab="challenges" class="nav-btn">Challenges</button>
+          <button data-tab="learn" class="nav-btn">Learn</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div id="sidebar" class="sidebar hidden">
+      <div class="sidebar-content">
+        <button id="sidebarClose" class="sidebar-close">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <nav class="nav-mobile">
+          <button data-tab="home" class="nav-btn-mobile">Home</button>
+          <button data-tab="tools" class="nav-btn-mobile">Cipher Tools</button>
+          <button data-tab="challenges" class="nav-btn-mobile">
+            Challenges
+          </button>
+          <button data-tab="learn" class="nav-btn-mobile">Learn</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Home Tab -->
+      <div id="homeTab" class="tab-content active">
+        <section class="hero">
+          <h2 class="hero-title">Master the Art of Cryptography</h2>
+          <p class="hero-subtitle">
+            Explore, encrypt, decrypt, and break ciphers with interactive tools
+            and AI assistance
+          </p>
+          <div class="hero-buttons">
+            <button id="heroTools" class="btn btn-primary">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polygon
+                  points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+                ></polygon>
+              </svg>
+              Start Encrypting
+            </button>
+            <button id="heroChat" class="btn btn-secondary">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                ></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+              Ask AI Assistant
+            </button>
+          </div>
+        </section>
+
+        <section class="features">
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+              ></polygon>
+            </svg>
+            <h3>Interactive Tools</h3>
+            <p>
+              Encrypt and decrypt messages with visual feedback and real-time
+              animations
+            </p>
+          </div>
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              ></path>
+            </svg>
+            <h3>AI Assistant</h3>
+            <p>
+              Get instant help understanding ciphers and cracking encrypted
+              messages
+            </p>
+          </div>
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="8" r="7"></circle>
+              <polyline
+                points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"
+              ></polyline>
+            </svg>
+            <h3>Challenges</h3>
+            <p>
+              Test your skills with cipher puzzles and compete on the
+              leaderboard
+            </p>
+          </div>
+        </section>
+
+        <section class="ciphers-section">
+          <h3 class="section-title">Available Ciphers</h3>
+          <div id="ciphersGrid" class="ciphers-grid"></div>
+        </section>
+      </div>
+
+      <!-- Tools Tab -->
+      <div id="toolsTab" class="tab-content">
+        <div id="cipherButtons" class="cipher-buttons"></div>
+        <div id="cipherTool" class="cipher-tool"></div>
+      </div>
+
+      <!-- Challenges Tab -->
+      <div id="challengesTab" class="tab-content">
+        <div id="challengesList" class="challenges-list"></div>
+        <div id="challengeInterface" class="challenge-interface hidden"></div>
+      </div>
+
+      <!-- Learn Tab -->
+      <div id="learnTab" class="tab-content">
+        <h2 class="section-title">Learning Resources</h2>
+        <div class="features">
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <h3>Tutorials</h3>
+            <p>Step-by-step guides for each cipher</p>
+            <button class="text-link">Browse →</button>
+          </div>
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <h3>Video Lessons</h3>
+            <p>Animated explanations of cryptography</p>
+            <button class="text-link">Watch →</button>
+          </div>
+          <div class="feature-card">
+            <svg
+              width="40"
+              height="40"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <h3>Cryptanalysis</h3>
+            <p>Learn to break ciphers mathematically</p>
+            <button class="text-link">Learn →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div id="chatWindow" class="chat-window hidden">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+            ></path>
+          </svg>
+          <span>Crypto AI Assistant</span>
+        </div>
+        <button id="chatClose" class="chat-close">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-container">
+        <input type="text" id="chatInput" placeholder="Ask about ciphers..." />
+        <button id="chatSend" class="chat-send">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button id="chatToggle" class="chat-toggle">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+        ></path>
+      </svg>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
