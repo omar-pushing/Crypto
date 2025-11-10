@@ -4,7 +4,7 @@
 // ============================================
 
 // --- CONFIGURATION ---
-const API_BASE_URL = "http://localhost:5000"; // Change this to your Flask API URL
+const API_BASE_URL = ""; // Change this to your Flask API URL
 const GEMINI_API_KEY = "";
 
 // --- GLOBAL STATE ---
