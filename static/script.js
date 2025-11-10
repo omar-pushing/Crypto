@@ -4,7 +4,7 @@
 // ============================================
 
 // --- CONFIGURATION ---
-const API_BASE_URL = "https://cryptography-backend-woad.vercel.app:5000"; // Change this to your Flask API URL
+const API_BASE_URL = "http://localhost:5000"; // Change this to your Flask API URL
 const GEMINI_API_KEY = "";
 
 // --- GLOBAL STATE ---
@@ -692,7 +692,7 @@ async function performCipherOperation(operation, text, key, outputElement) {
     setTimeout(() => {
       outputElement.classList.remove("animating");
       outputElement.textContent =
-        data.result || data.error || "Operation completed";
+        data.data || data.error || "Operation completed";
     }, 600);
   } catch (error) {
     console.error("Cipher operation error:", error);
