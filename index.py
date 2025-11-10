@@ -1,4 +1,4 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from help import *
 
 app = Flask(__name__)
@@ -6,10 +6,7 @@ app = Flask(__name__)
 
 @app.route('/' , methods=['GET'])
 def home():
-    return jsonify({"message": "This is a GET request"}) 
-
-
-
+    return render_template('index.html')
 
 @app.route('/caesarEncrypt', methods=['POST'])
 def caesarEncrypt():

@@ -4,8 +4,8 @@
 // ============================================
 
 // --- CONFIGURATION ---
-const API_BASE_URL = "http://localhost:5000"; // Change this to your Flask API URL
-const GEMINI_API_KEY = ""; // Add your Gemini API key here
+const API_BASE_URL = "https://cryptography-backend-woad.vercel.app:5000"; // Change this to your Flask API URL
+const GEMINI_API_KEY = "";
 
 // --- GLOBAL STATE ---
 let activeTab = "home";
