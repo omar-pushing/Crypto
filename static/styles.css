@@ -7,7 +7,7 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+  background: linear-gradient(135deg, #0d3b3b 0%, #1a6b6b 50%, #0d3b3b 100%);
   color: white;
   min-height: 100vh;
 }
@@ -16,7 +16,7 @@ body {
 .header {
   background: rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+  border-bottom: 1px solid rgba(94, 196, 178, 0.3);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -47,13 +47,13 @@ body {
 }
 
 .logo-icon {
-  color: #a78bfa;
+  color: #5ec4b2;
 }
 
 .logo-text {
   font-size: 1.5rem;
   font-weight: bold;
-  background: linear-gradient(to right, #a78bfa, #ec4899, #60a5fa);
+  background: linear-gradient(to right, #5ec4b2, #7dd4c5, #4db3a0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -62,6 +62,7 @@ body {
 .nav-desktop {
   display: flex;
   gap: 1.5rem;
+  font-size: 1.125rem;
 }
 
 .nav-btn {
@@ -71,11 +72,12 @@ body {
   cursor: pointer;
   padding: 0.5rem 1rem;
   transition: color 0.3s;
+  font-size: 1.125rem;
 }
 
 .nav-btn:hover,
 .nav-btn.active {
-  color: #a78bfa;
+  color: #5ec4b2;
 }
 
 /* Sidebar */
@@ -91,7 +93,7 @@ body {
 }
 
 .sidebar-content {
-  background: #0f172a;
+  background: #0d3b3b;
   width: 16rem;
   height: 100%;
   padding: 1.5rem;
@@ -122,7 +124,7 @@ body {
 }
 
 .nav-btn-mobile:hover {
-  color: #a78bfa;
+  color: #5ec4b2;
 }
 
 /* Main Content */
@@ -150,7 +152,7 @@ body {
   font-size: 3rem;
   font-weight: bold;
   margin-bottom: 1rem;
-  background: linear-gradient(to right, #a78bfa, #ec4899, #60a5fa);
+  background: linear-gradient(to right, #5ec4b2, #7dd4c5, #4db3a0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -182,21 +184,21 @@ body {
 }
 
 .btn-primary {
-  background: #7c3aed;
+  background: #0d3b3b;
   color: white;
 }
 
 .btn-primary:hover {
-  background: #6d28d9;
+  background: #0d5252;
 }
 
 .btn-secondary {
-  background: #db2777;
+  background: #2d8f7f;
   color: white;
 }
 
 .btn-secondary:hover {
-  background: #be185d;
+  background: #247a6b;
 }
 
 /* Features */
@@ -210,7 +212,7 @@ body {
 .feature-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
   padding: 1.5rem;
   transition: background 0.3s;
@@ -237,14 +239,14 @@ body {
 .text-link {
   background: none;
   border: none;
-  color: #a78bfa;
+  color: #5ec4b2;
   cursor: pointer;
   margin-top: 1rem;
   padding: 0;
 }
 
 .text-link:hover {
-  color: #c4b5fd;
+  color: #7dd4c5;
 }
 
 /* Ciphers Section */
@@ -267,7 +269,7 @@ body {
 .cipher-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 1rem;
   cursor: pointer;
@@ -297,8 +299,8 @@ body {
 }
 
 .difficulty-beginner {
-  background: rgba(34, 197, 94, 0.2);
-  color: #86efac;
+  background: rgba(94, 196, 178, 0.3);
+  color: #7dd4c5;
 }
 
 .difficulty-intermediate {
@@ -307,7 +309,7 @@ body {
 }
 
 .difficulty-advanced {
-  background: rgba(239, 68, 68, 0.2);
+  background: rgba(255, 15, 15, 0.2);
   color: #fca5a5;
 }
 
@@ -340,18 +342,18 @@ body {
 }
 
 .cipher-btn.active {
-  background: #db2777;
+  background: #2d8f7f;
   color: white;
-  box-shadow: 0 10px 15px -3px rgba(219, 39, 119, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(45, 143, 127, 0.3);
 }
 
 .cipher-btn:not(.active) {
-  background: rgba(124, 58, 237, 0.3);
-  color: #c4b5fd;
+  background: rgba(26, 107, 107, 0.3);
+  color: #7dd4c5;
 }
 
 .cipher-btn:not(.active):hover {
-  background: rgba(124, 58, 237, 0.5);
+  background: rgba(26, 107, 107, 0.5);
 }
 
 .cipher-tool {
@@ -362,7 +364,7 @@ body {
 .tool-section {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
   padding: 1.5rem;
 }
@@ -412,7 +414,7 @@ input[type="text"],
 input[type="number"] {
   width: 100%;
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 1rem;
   color: white;
@@ -428,14 +430,14 @@ input::placeholder {
 textarea:focus,
 input:focus {
   outline: none;
-  border-color: #a78bfa;
+  border-color: #5ec4b2;
 }
 
 .output-box {
   width: 100%;
   min-height: 160px;
   background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 1rem;
   color: white;
@@ -481,7 +483,7 @@ input:focus {
 }
 
 .key-gen-btn {
-  background: #db2777;
+  background: #2d8f7f;
   border: none;
   color: white;
   padding: 0.5rem;
@@ -491,7 +493,7 @@ input:focus {
 }
 
 .key-gen-btn:hover {
-  background: #be185d;
+  background: #247a6b;
 }
 
 .key-gen-btn:disabled {
@@ -526,21 +528,21 @@ input:focus {
 }
 
 .btn-encrypt {
-  background: #7c3aed;
+  background: #0d3b3b;
   color: white;
 }
 
 .btn-encrypt:hover:not(:disabled) {
-  background: #6d28d9;
+  background: #0d5252;
 }
 
 .btn-decrypt {
-  background: #db2777;
+  background: #2d8f7f;
   color: white;
 }
 
 .btn-decrypt:hover:not(:disabled) {
-  background: #be185d;
+  background: #247a6b;
 }
 
 button:disabled {
@@ -556,8 +558,8 @@ button:disabled {
 
 .tool-btn {
   flex: 1;
-  background: rgba(124, 58, 237, 0.2);
-  border: 1px solid rgba(168, 85, 247, 0.5);
+  background: rgba(26, 107, 107, 0.2);
+  border: 1px solid rgba(94, 196, 178, 0.5);
   padding: 0.5rem 1rem;
   border-radius: 0.5rem;
   cursor: pointer;
@@ -571,13 +573,13 @@ button:disabled {
 }
 
 .tool-btn:hover {
-  background: rgba(124, 58, 237, 0.3);
+  background: rgba(26, 107, 107, 0.3);
 }
 
 /* Visualization */
 .visualization-box {
-  background: rgba(147, 51, 234, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: rgba(45, 143, 127, 0.1);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 1rem;
 }
@@ -585,7 +587,7 @@ button:disabled {
 .viz-title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #a78bfa;
+  color: #5ec4b2;
   margin-bottom: 0.75rem;
 }
 
@@ -608,7 +610,7 @@ button:disabled {
 
 .freq-bar-fill {
   width: 60%;
-  background: #a78bfa;
+  background: #5ec4b2;
   border-radius: 2px 2px 0 0;
   transition: all 0.3s;
   position: relative;
@@ -616,7 +618,7 @@ button:disabled {
 }
 
 .freq-bar-fill:hover {
-  background: #ec4899;
+  background: #7dd4c5;
 }
 
 .freq-label {
@@ -646,7 +648,7 @@ button:disabled {
 .score-value {
   font-size: 1.25rem;
   font-weight: bold;
-  color: #fde047;
+  color: #7dd4c5;
 }
 
 .challenge-category {
@@ -656,8 +658,8 @@ button:disabled {
 .category-title {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #a78bfa;
-  border-bottom: 1px solid rgba(168, 85, 247, 0.5);
+  color: #5ec4b2;
+  border-bottom: 1px solid rgba(94, 196, 178, 0.5);
   padding-bottom: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -671,7 +673,7 @@ button:disabled {
 .challenge-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
   padding: 1.5rem;
   transition: background 0.3s;
@@ -694,8 +696,8 @@ button:disabled {
 }
 
 .points-badge {
-  background: rgba(234, 179, 8, 0.2);
-  color: #fde047;
+  background: rgba(125, 212, 197, 0.3);
+  color: #7dd4c5;
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
@@ -726,24 +728,24 @@ button:disabled {
 }
 
 .challenge-difficulty {
-  font-size: 0.875rem;
+  font-size: 1.1rem;
 }
 
 .difficulty-easy {
-  color: #86efac;
+  color: #00f94a;
 }
 .difficulty-medium {
   color: #fde047;
 }
 .difficulty-hard {
-  color: #fdba74;
+  color: #e77600;
 }
 .difficulty-expert {
   color: #fca5a5;
 }
 
 .challenge-start-btn {
-  background: #7c3aed;
+  background: #0d3b3b;
   border: none;
   color: white;
   padding: 0.5rem 1rem;
@@ -758,7 +760,7 @@ button:disabled {
 }
 
 .challenge-start-btn:hover {
-  background: #6d28d9;
+  background: #0d5252;
 }
 
 /* Challenge Interface */
@@ -766,7 +768,7 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+  border-bottom: 1px solid rgba(94, 196, 178, 0.3);
   padding-bottom: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -774,11 +776,11 @@ button:disabled {
 .challenge-interface-title {
   font-size: 1.875rem;
   font-weight: bold;
-  color: #ec4899;
+  color: #5ec4b2;
 }
 
 .back-btn {
-  background: #7c3aed;
+  background: #0d3b3b;
   border: none;
   color: white;
   padding: 0.5rem 1rem;
@@ -790,7 +792,7 @@ button:disabled {
 }
 
 .back-btn:hover {
-  background: #6d28d9;
+  background: #0d5252;
 }
 
 .challenge-content {
@@ -809,7 +811,7 @@ button:disabled {
   padding: 0.75rem;
   font-family: monospace;
   font-size: 1.25rem;
-  color: #fde047;
+  color: #7dd4c5;
   word-wrap: break-word;
   user-select: all;
 }
@@ -825,12 +827,12 @@ button:disabled {
   border-radius: 0.25rem;
   padding: 0.75rem;
   font-size: 0.875rem;
-  color: #c4b5fd;
+  color: #9ce6d9;
   margin-top: 1rem;
 }
 
 .challenge-submission {
-  border-top: 1px solid rgba(168, 85, 247, 0.3);
+  border-top: 1px solid rgba(94, 196, 178, 0.3);
   padding-top: 1rem;
   margin-top: 1.5rem;
 }
@@ -843,7 +845,7 @@ button:disabled {
 
 .submit-btn {
   width: 100%;
-  background: #db2777;
+  background: #2d8f7f;
   border: none;
   color: white;
   padding: 0.75rem 1rem;
@@ -855,11 +857,11 @@ button:disabled {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #be185d;
+  background: #247a6b;
 }
 
 .challenge-result {
-  border-top: 1px solid rgba(168, 85, 247, 0.3);
+  border-top: 1px solid rgba(94, 196, 178, 0.3);
   padding-top: 1rem;
   margin-top: 1.5rem;
 }
@@ -880,7 +882,7 @@ button:disabled {
 }
 
 .result-success {
-  color: #86efac;
+  color: #7dd4c5;
 }
 .result-error {
   color: #fca5a5;
@@ -896,8 +898,8 @@ button:disabled {
   right: 1rem;
   width: 384px;
   height: 500px;
-  background: #0f172a;
-  border: 2px solid rgba(168, 85, 247, 0.5);
+  background: #0d3b3b;
+  border: 2px solid rgba(94, 196, 178, 0.5);
   border-radius: 0.75rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   display: flex;
@@ -910,8 +912,8 @@ button:disabled {
 }
 
 .chat-header {
-  background: linear-gradient(to right, #7c3aed, #db2777);
-  padding: 1rem;
+  background: linear-gradient(to right, #166767, #e55395);
+  padding: 0.5rem;
   border-radius: 0.75rem 0.75rem 0 0;
   display: flex;
   justify-content: space-between;
@@ -968,7 +970,7 @@ button:disabled {
 }
 
 .chat-bubble.user {
-  background: #7c3aed;
+  background: #1a6b6b;
 }
 
 .chat-bubble.assistant {
@@ -983,7 +985,7 @@ button:disabled {
 .typing-dot {
   width: 0.5rem;
   height: 0.5rem;
-  background: #a78bfa;
+  background: #5ec4b2;
   border-radius: 50%;
   animation: typing 1.4s infinite;
 }
@@ -1009,7 +1011,7 @@ button:disabled {
 
 .chat-input-container {
   padding: 1rem;
-  border-top: 1px solid rgba(168, 85, 247, 0.3);
+  border-top: 1px solid rgba(94, 196, 178, 0.3);
   display: flex;
   gap: 0.5rem;
 }
@@ -1017,7 +1019,7 @@ button:disabled {
 #chatInput {
   flex: 1;
   background: #1e293b;
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
   color: white;
@@ -1025,7 +1027,7 @@ button:disabled {
 }
 
 .chat-send {
-  background: #7c3aed;
+  background: #1a6b6b;
   border: none;
   color: white;
   padding: 0.5rem;
@@ -1035,14 +1037,14 @@ button:disabled {
 }
 
 .chat-send:hover:not(:disabled) {
-  background: #6d28d9;
+  background: #0d5252;
 }
 
 .chat-toggle {
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  background: linear-gradient(to right, #7c3aed, #db2777);
+  background: linear-gradient(to right, #1a6b6b, #2d8f7f);
   border: none;
   color: white;
   padding: 1rem;

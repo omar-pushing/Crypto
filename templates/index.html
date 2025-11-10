@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CipherVault - Master the Art of Cryptography</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Cipher Lock - Master the Art of Cryptography</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
   </head>
   <body>
     <!-- Header -->
@@ -25,21 +28,17 @@
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <svg
+          <img
+            src="{{ url_for('static', filename='image.png') }}"
+            alt="Logo"
             class="logo-icon"
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-          <h1 class="logo-text">CipherVault</h1>
+            width="100"
+            height="100"
+          />
+
+          <!-- <h1 class="logo-text">CipherLock</h1> -->
         </div>
-        <nav class="nav-desktop">
+        <nav class="nav-desktop" >
           <button data-tab="home" class="nav-btn active">Home</button>
           <button data-tab="tools" class="nav-btn">Cipher Tools</button>
           <button data-tab="challenges" class="nav-btn">Challenges</button>

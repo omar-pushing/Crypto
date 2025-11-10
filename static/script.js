@@ -109,7 +109,7 @@ const CIPHERS = [
     id: "aes",
     name: "Advanced Encryption Standard (AES)",
     category: "Modern",
-    difficulty: "Expert",
+    difficulty: "Advanced",
     math: "Operations over GF(2⁸)",
     description: "The current standard 128-bit block cipher.",
     imageUrl: "https://placehold.co/400x150/1e293b/a5f3fc?text=AES+State+Array",
@@ -178,7 +178,7 @@ const CHALLENGES = [
   {
     id: "c7",
     title: "Hash Integrity Check",
-    difficulty: "Intermediate",
+    difficulty: "Medium",
     points: 400,
     cipher: "securehash",
     encrypted: "Target Hash: 8A2B53F60000...",
@@ -190,7 +190,7 @@ const CHALLENGES = [
   {
     id: "c4",
     title: "Modern Blockade (AES)",
-    difficulty: "Expert",
+    difficulty: "Advanced",
     points: 1000,
     cipher: "aes",
     encrypted: "ABCDE FGHIJ",
