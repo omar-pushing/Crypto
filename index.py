@@ -146,7 +146,7 @@ def desDecrypt():
     decrypted = des_decrypt(text , key)
     return jsonify({"data":decrypted})
 
-
+#
 @app.route('/3desEncrypt' , methods=['POST'])
 def des3Encrypt():
     data = request.get_json()
