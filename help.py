@@ -280,6 +280,10 @@ def triple_xor_encrypt(plaintext, k1, k2, k3):
     Triple XOR encryption:
     Encrypt with k1, decrypt with k2, encrypt with k3
     """
+    k1 = int(k1)
+    k2 = int(k2)
+    k3 = int(k3)
+    
     encrypted = ""
     for char in plaintext:
         c = ord(char) ^ k1  # first encryption
@@ -294,6 +298,10 @@ def triple_xor_decrypt(ciphertext, k1, k2, k3):
     Triple XOR decryption:
     Decrypt with k3, encrypt with k2, decrypt with k1
     """
+    k1 = int(k1)
+    k2 = int(k2)
+    k3 = int(k3)
+    
     decrypted = ""
     for char in ciphertext:
         c = ord(char) ^ k3  # first decryption
@@ -302,6 +310,20 @@ def triple_xor_decrypt(ciphertext, k1, k2, k3):
         decrypted += chr(c)
     return decrypted
 
+def des_encrypt(plaintext, key):
+    # Ensure the key is an integer
+    key = int(key)
+    encrypted = ""
+    for char in plaintext:
+        encrypted += chr(ord(char) ^ key)  # XOR with integer key
+    return encrypted
+
+def des_decrypt(ciphertext, key):
+    key = int(key)
+    decrypted = ""
+    for char in ciphertext:
+        decrypted += chr(ord(char) ^ key)  # XOR with integer key
+    return decrypted
 
 def aes_encrypt(plaintext, key):
     """Encrypt plaintext using AES-128. key is 128-bit integer."""

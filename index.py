@@ -125,6 +125,54 @@ def aesDecrypt():
     decrypted = aes_decrypt(text, key)
     return jsonify({"data": decrypted})
 
+@app.route('/desEncrypt' , methods=['POST'])
+def desEncrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    if( key.isnumeric()==False):
+        return jsonify({"data": "key must be a number."}), 400
+    encrypted = des_encrypt(text , key)
+    return jsonify({"data":encrypted})
+
+
+@app.route('/desDecrypt' , methods=['POST'])
+def desDecrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    if( key.isnumeric()==False):
+        return jsonify({"data": "key must be a number."}), 400
+    decrypted = des_decrypt(text , key)
+    return jsonify({"data":decrypted})
+
+
+@app.route('/3desEncrypt' , methods=['POST'])
+def des3Encrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    k1,k2,k3 = key.split(",")
+    for i in [k1,k2,k3]:
+        if( i.isnumeric()==False):
+            return jsonify({"data": "key must be 3 numbers separated by commas.  x,y,z"}), 400
+    encrypted = triple_xor_encrypt(text ,k1,k2,k3)
+    return jsonify({"data":encrypted})
+
+
+@app.route('/3desDecrypt' , methods=['POST'])
+def des3Decrypt():
+    data = request.get_json()
+    text = data.get('text')
+    key = str(data.get('key'))
+    k1,k2,k3 = key.split(",")
+    for i in [k1,k2,k3]:
+        if( i.isnumeric()==False):
+            return jsonify({"data": "key must be 3 numbers separated by commas.  x,y,z"}), 400
+    decrypted = triple_xor_decrypt(text ,k1,k2,k3)
+    return jsonify({"data":decrypted})
+
+
 # Solve challanges
 @app.route('/verifyChallenge' , methods=['POST'])
 def verifyChallenge():
