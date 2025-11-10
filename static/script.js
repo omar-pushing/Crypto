@@ -5,7 +5,7 @@
 
 // --- CONFIGURATION ---
 const API_BASE_URL = ""; // Change this to your Flask API URL
-const GEMINI_API_KEY = "";
+const GEMINI_API_KEY = "AIzaSyBpw_1iKnqR0mQuU_HVS0uS6Tf-zWtDeTc";
 
 // --- GLOBAL STATE ---
 let activeTab = "home";
@@ -971,7 +971,7 @@ async function handleChatSend() {
   try {
     // Call Gemini API
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: "POST",
         headers: {
@@ -986,7 +986,7 @@ async function handleChatSend() {
           systemInstruction: {
             parts: [
               {
-                text: "You are CipherVault, a friendly and expert cryptography assistant. Your goal is to explain ciphers (Caesar, Substitution, OTP, Vigenere, Hill, DES, 3DES, PRESENT, AES, SHA-256) with simple language, provide their mathematical formulas, and offer hints for cryptanalysis. Keep responses concise and focused.",
+                text: "You are CipherVault, a friendly and expert cryptography assistant...",
               },
             ],
           },
