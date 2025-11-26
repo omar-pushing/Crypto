@@ -4,17 +4,9 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  background: linear-gradient(135deg, #0d3b3b 0%, #1a6b6b 50%, #0d3b3b 100%);
-  color: white;
-  min-height: 100vh;
-}
-
 /* Header */
 .header {
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(5, 11, 20, 0.85); /* Dark semi-transparent to see matrix behind */
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(94, 196, 178, 0.3);
   position: sticky;
@@ -210,16 +202,18 @@ body {
 }
 
 .feature-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(30, 41, 59, 0.9); /* Darker background */
   backdrop-filter: blur(10px);
   border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
   padding: 1.5rem;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
 .feature-card:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(30, 41, 59, 1);
+  transform: translateY(-5px);
+  border-color: #5ec4b2;
 }
 
 .feature-card svg {
@@ -267,19 +261,23 @@ body {
 }
 
 .cipher-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(30, 41, 59, 0.95) !important; /* Added darker, more opaque background */
   backdrop-filter: blur(10px);
   border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.5rem;
   padding: 1rem;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
 }
 
 .cipher-card:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(30, 41, 59, 1); /* Fully opaque on hover */
+  transform: translateY(-5px);
+  border-color: #5ec4b2;
+  box-shadow: 0 10px 30px -10px rgba(94, 196, 178, 0.4);
 }
-
 .cipher-card-header {
   display: flex;
   justify-content: space-between;
@@ -362,7 +360,7 @@ body {
 }
 
 .tool-section {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(30, 41, 59, 0.9); /* Darker background */
   backdrop-filter: blur(10px);
   border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
@@ -671,16 +669,18 @@ button:disabled {
 }
 
 .challenge-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(30, 41, 59, 0.9); /* Darker background */
   backdrop-filter: blur(10px);
   border: 1px solid rgba(94, 196, 178, 0.3);
   border-radius: 0.75rem;
   padding: 1.5rem;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
 .challenge-card:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(30, 41, 59, 1);
+  transform: translateY(-5px);
+  border-color: #5ec4b2;
 }
 
 .challenge-header {
@@ -892,20 +892,6 @@ button:disabled {
 }
 
 /* Chat */
-.chat-window {
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  width: 384px;
-  height: 500px;
-  background: #0d3b3b;
-  border: 2px solid rgba(94, 196, 178, 0.5);
-  border-radius: 0.75rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  z-index: 50;
-}
 
 .chat-window.hidden {
   display: none;
@@ -1009,6 +995,17 @@ button:disabled {
   }
 }
 
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .chat-input-container {
   padding: 1rem;
   border-top: 1px solid rgba(94, 196, 178, 0.3);
@@ -1041,18 +1038,23 @@ button:disabled {
 }
 
 .chat-toggle {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  background: linear-gradient(to right, #1a6b6b, #2d8f7f);
-  border: none;
-  color: white;
-  padding: 1rem;
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s;
-  z-index: 40;
+    /* 1. POSITIONING RULES */
+    position: fixed !important; /* 'fixed' glues it to the screen */
+    bottom: 30px !important;    /* 30px from the bottom of your monitor */
+    right: 30px !important;     /* 30px from the right of your monitor */
+    left: auto !important;      /* Forces it off the left side */
+    top: auto !important;       /* Forces it off the top */
+    z-index: 10000 !important;  /* Ensures it floats above everything else */
+
+    /* 2. STYLING */
+    background: linear-gradient(135deg, #1a6b6b, #2d8f7f);
+    border: none;
+    color: white;
+    padding: 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
 }
 
 .chat-toggle:hover {
@@ -1081,11 +1083,32 @@ button:disabled {
     font-size: 1rem;
   }
 
-  .chat-window {
-    width: calc(100% - 2rem);
-    right: 1rem;
-    left: 1rem;
-  }
+.chat-window {
+    /* 1. POSITIONING RULES */
+    position: fixed !important;
+    bottom: 100px !important;   /* Sits above the toggle button */
+    right: 30px !important;     /* Aligned with the toggle button */
+    left: auto !important;      /* Forces it off the left */
+    top: auto !important;       /* Forces it off the top */
+    z-index: 10001 !important;  /* Higher than the button so it's on top */
+
+    /* 2. SIZING */
+    width: 384px !important;    /* Fixed width */
+    height: 500px !important;   /* Fixed height */
+
+    /* 3. STYLING (Your custom look) */
+    background: rgba(13, 59, 59, 0.98) !important;
+    border: 2px solid rgba(94, 196, 178, 0.5);
+    border-radius: 0.75rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ensure the hidden class still works */
+.chat-window.hidden {
+    display: none !important;
+}
 
   .tool-grid {
     grid-template-columns: 1fr;
@@ -1122,3 +1145,364 @@ button:disabled {
 .justify-between {
   justify-content: space-between;
 }
+
+/*flashcards*/
+/* =========================================
+   FLASHCARD SYSTEM STYLES
+   Add this to the bottom of your CSS file
+   ========================================= */
+
+/* 1. The Container */
+.flashcard-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    perspective: 1000px; /* This is MAGIC: It makes the 3D flip look real */
+}
+
+/* 2. The Scene (Holds the card) */
+.flashcard-scene {
+    width: 500px;
+    height: 300px; /* Height of the card */
+    margin-bottom: 2rem;
+}
+
+/* 3. The Card Object */
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s; /* Controls flip speed */
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* The Flip Trigger Class */
+.flashcard.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* 4. The Front and Back Faces */
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the back when looking at front */
+    border-radius: 1rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Front Design */
+.flashcard-front {
+    /* Gradient using your site colors: #1a6b6b to #2d8f7f */
+    background: linear-gradient(135deg, #1a6b6b 0%, #2d8f7f 100%);
+    color: #ffffff;
+    border: 1px solid rgba(165, 243, 252, 0.2); /* Subtle cyan border highlight */
+}
+
+/* Back Design */
+.flashcard-back {
+    /* Gradient: #166767 (Teal) to #e55395 (Pink) */
+    background: linear-gradient(135deg, #166767 0%, #e55395 100%);
+    color: #ffffff;
+    transform: rotateY(180deg);
+    border: 1px solid rgba(229, 83, 149, 0.3); /* Subtle pink border highlight */
+}
+
+/* 5. Typography */
+.card-category {
+    color: #a5f3fc; /* Light Cyan - readable on the teal background */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.card-content {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.card-instruction {
+    position: absolute;
+    bottom: 1rem;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+.card-label {
+    color: #ffdceb; /* Very light pink - readable on the pink background */
+}
+
+/* 6. Navigation Controls */
+.flashcard-controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-btn-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn-circle:hover {
+    background: #3b82f6;
+    border-color: #3b82f6;
+}
+
+.card-counter {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: #94a3b8;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .flashcard-scene {
+        width: 100%; /* Full width on phone */
+        height: 350px; 
+    }
+}
+/*flashcards*/
+
+/* Frequency Analysis Chart Section */
+.freq-section {
+    background: #1e293b; 
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid #334155;
+    margin-top: 1.5rem; /* Added margin so it doesn't touch the box above it */
+}
+
+.freq-section h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Ensure chart is responsive */
+.chart-container canvas {
+    max-width: 100%;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.logo-image {
+    /* Forces the image to fit the slim header */
+    height: 40px !important;
+    width: auto;
+    
+    /* Adds the Cyber Glow */
+    filter: drop-shadow(0 0 5px rgba(165, 243, 252, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.logo-image:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(229, 83, 149, 0.6));
+}
+
+/* Background for Matrix Canvas */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    background: #050b14; /* Just a solid dark background */
+    color: white;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+
+/* Matrix Canvas Background */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Make sure ALL content sits above the canvas */
+.header,
+.main-content,
+.sidebar,
+.chat-window,
+.chat-toggle,
+.cipher-card,
+.feature-card,
+.challenge-card,
+.ciphers-section,
+.ciphers-grid,
+.tool-section,
+.hero,
+.features {
+    position: relative;
+    z-index: 1;
+}
+.hero { 
+    animation: fadeInUp 0.8s ease-out forwards; 
+}
+
+.ciphers-grid { 
+    opacity: 0; 
+    animation: fadeInUp 0.8s ease-out 0.3s forwards; 
+}
+
+/* 5. HOVER EFFECTS FOR CARDS */
+.cipher-card { 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.cipher-card:hover {
+    transform: translateY(-8px);
+    border-color: #e55395;
+    box-shadow: 0 10px 30px -10px rgba(229, 83, 149, 0.4);
+}
+
+/* 6. RESOURCES GRID (For the Learn Tab) */
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.resource-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    border-color: #2d8f7f;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.resource-icon {
+    font-size: 2rem;
+    background: rgba(45, 143, 127, 0.1);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* =======================================================
+   FINAL CHATBOT FIX (Desktop & Mobile)
+   Paste at the very bottom of style.css
+   ======================================================= */
+
+/* 1. DESKTOP CHAT WINDOW (The Default) */
+.chat-window {
+    /* Force it to stay fixed on the screen */
+    position: fixed !important;
+    bottom: 100px !important;   /* Above the button */
+    right: 30px !important;     /* Aligned right */
+    left: auto !important;      /* Reset left */
+    top: auto !important;       /* Reset top */
+    z-index: 10001 !important;
+    
+    /* Fixed Size for Desktop */
+    width: 384px !important;
+    height: 500px !important;
+    
+    /* Styles */
+    background: rgba(13, 59, 59, 0.98) !important;
+    border: 2px solid rgba(94, 196, 178, 0.5);
+    border-radius: 0.75rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. DESKTOP CHAT BUTTON */
+.chat-toggle {
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 10000 !important;
+    
+    background: linear-gradient(135deg, #1a6b6b, #2d8f7f);
+    border: none;
+    color: white;
+    padding: 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.chat-toggle:hover { transform: scale(1.1); }
+
+/* Hiding Logic */
+.chat-window.hidden, .chat-toggle.hidden {
+    display: none !important;
+}
+
+/* 3. MOBILE OVERRIDES (Only applies to screens smaller than 768px) */
+@media (max-width: 768px) {
+    .chat-window {
+        /* Make it fit the phone screen */
+        width: calc(100% - 2rem) !important;
+        right: 1rem !important;
+        left: 1rem !important;
+        bottom: 90px !important; /* Higher up on phone */
+        height: 60vh !important; /* Uses 60% of phone height */
+    }
+    
+    .chat-toggle {
+        bottom: 20px !important;
+        right: 20px !important;
+    }
+}
+
+.resource-info h3 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #a5f3fc; }
+.resource-info p { margin: 0; font-size: 0.85rem; color: #94a3b8; }
+.section-divider { border: 0; height: 1px; background: linear-gradient(90deg, transparent, #334155, transparent); margin: 3rem 0; }
