@@ -4,12 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cipher Lock - Master the Art of Cryptography</title>
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" 
+      rel="stylesheet">
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='styles.css') }}"
     />
+    <link 
+      rel="icon"
+      type="png"
+      href="../static/image.png"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body>
+    <canvas id="matrix-canvas"></canvas>
     <!-- Header -->
     <header class="header">
       <div class="header-container">
@@ -28,15 +38,14 @@
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
-          <img
-            src="{{ url_for('static', filename='image.png') }}"
-            alt="Logo"
-            class="logo-icon"
-            width="100"
-            height="100"
-          />
 
-          <!-- <h1 class="logo-text">CipherLock</h1> -->
+          <a href="#" class="logo-container">
+            <img
+              src="{{ url_for('static', filename='image.png') }}"
+              alt="CipherVault Logo"
+              class="logo-image"
+            />
+          </a>
         </div>
         <nav class="nav-desktop" >
           <button data-tab="home" class="nav-btn active">Home</button>
@@ -323,5 +332,65 @@
     </button>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas to full screen
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Matrix rain settings
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        // Initialize drop positions
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.random() * -100;
+        }
+
+        // Characters to display (binary)
+        const chars = '01';
+
+        // Color palette (teal and pink)
+        const colors = ['#5ec4b2', '#7dd4c5', '#e55395', '#f472b6'];
+
+        function draw() {
+            // Semi-transparent black to create fade effect
+            ctx.fillStyle = 'rgba(5, 11, 20, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                // Random character
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                
+                // Random color from palette
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                ctx.fillStyle = color;
+
+                // Draw character
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                // Reset drop to top randomly
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+
+                drops[i]++;
+            }
+        }
+
+        // Animation loop
+        setInterval(draw, 50);
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
   </body>
 </html>
