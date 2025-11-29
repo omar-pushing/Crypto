@@ -1389,8 +1389,8 @@ body {
 
 .cipher-card:hover {
     transform: translateY(-8px);
-    border-color: #e55395;
-    box-shadow: 0 10px 30px -10px rgba(229, 83, 149, 0.4);
+    border-color: #5ec4b2;
+    box-shadow: 0 10px 30px -10px rgba(45, 143, 127, 0.4);
 }
 
 /* 6. RESOURCES GRID (For the Learn Tab) */
