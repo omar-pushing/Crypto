@@ -21,7 +21,11 @@ let chatMessages = [
   },
 ];
 let isTyping = false;
-
+//flashcards 
+let activeFlashcardIndex = 0;
+let isFlashcardFlipped = false;
+//flashcards 
+let freqChartInstance = null;
 // --- CIPHER DATA ---
 const CIPHERS = [
   {
@@ -35,16 +39,6 @@ const CIPHERS = [
       "https://placehold.co/400x150/1e293b/a5f3fc?text=Caesar+Shift+Visual",
   },
   {
-    id: "vigenere",
-    name: "Vigenère Cipher",
-    category: "Classical",
-    difficulty: "Intermediate",
-    math: "E(x_i) = (x_i + k_i) mod 26",
-    description: "Multiple Caesar shifts determined by a repeating keyword.",
-    imageUrl:
-      "https://placehold.co/400x150/1e293b/a5f3fc?text=Vigenere+Square+Map",
-  },
-  {
     id: "substitution",
     name: "Substitution Cipher",
     category: "Classical",
@@ -53,6 +47,26 @@ const CIPHERS = [
     description: "One-to-one letter mapping.",
     imageUrl:
       "https://placehold.co/400x150/1e293b/a5f3fc?text=Substitution+Key+Table",
+  },
+  {
+    id: "vigenere",
+    name: "Vigenère Cipher",
+    category: "Classical",
+    difficulty: "Beginner",
+    math: "E(x_i) = (x_i + k_i) mod 26",
+    description: "Multiple Caesar shifts determined by a repeating keyword.",
+    imageUrl:
+      "https://placehold.co/400x150/1e293b/a5f3fc?text=Vigenere+Square+Map",
+  },
+  {
+    id: "hill",
+    name: "Hill Cipher",
+    category: "Classical",
+    difficulty: "Beginner",
+    math: "C = KP mod 26",
+    description: "Uses matrix multiplication for encryption.",
+    imageUrl:
+      "https://placehold.co/400x150/1e293b/a5f3fc?text=Hill+Matrix+Math",
   },
   {
     id: "otp",
@@ -66,20 +80,10 @@ const CIPHERS = [
       "https://placehold.co/400x150/1e293b/a5f3fc?text=OTP+Modular+Math",
   },
   {
-    id: "hill",
-    name: "Hill Cipher",
-    category: "Classical",
-    difficulty: "Advanced",
-    math: "C = KP mod 26",
-    description: "Uses matrix multiplication for encryption.",
-    imageUrl:
-      "https://placehold.co/400x150/1e293b/a5f3fc?text=Hill+Matrix+Math",
-  },
-  {
     id: "des",
     name: "DES",
     category: "Modern",
-    difficulty: "Advanced",
+    difficulty: "Intermediate",
     math: "16-Round Feistel Network",
     description: "A legacy 64-bit block cipher structure.",
     imageUrl:
@@ -89,7 +93,7 @@ const CIPHERS = [
     id: "3des",
     name: "Triple DES (3DES)",
     category: "Modern",
-    difficulty: "Advanced",
+    difficulty: "Intermediate",
     math: "E(K₃, D(K₂, E(K₁, P)))",
     description: "Applies DES three times for increased security.",
     imageUrl:
@@ -99,7 +103,7 @@ const CIPHERS = [
     id: "present",
     name: "PRESENT",
     category: "Modern",
-    difficulty: "Intermediate",
+    difficulty: "Advanced",
     math: "31-Round SP-Network",
     description: "A lightweight 64-bit block cipher.",
     imageUrl:
@@ -118,13 +122,159 @@ const CIPHERS = [
     id: "securehash",
     name: "Secure Hash (SHA-256)",
     category: "Hash",
-    difficulty: "Intermediate",
+    difficulty: "Advanced",
     math: "Bitwise Ops + Modular Addition",
     description: "A one-way function producing a fixed-size digest.",
     imageUrl:
       "https://placehold.co/400x150/1e293b/a5f3fc?text=SHA256+Avalanche+Effect",
   },
 ];
+
+//flashcards 
+
+const FLASHCARDS = [
+  // 1. Caesar
+  {
+    id: 1,
+    category: "Caesar Cipher",
+    question: "What is a Caesar Cipher?",
+    answer: "A monoalphabetic substitution cipher that shifts each letter by a fixed number of positions down the alphabet."
+  },
+  {
+    id: 2,
+    category: "Caesar Cipher",
+    question: "What is the encryption formula for a Caesar Cipher?",
+    answer: "E(x) = (x + n) mod 26, where 'x' is the letter's position and 'n' is the shift."
+  },
+  
+  // 2. Substitution
+  {
+    id: 3,
+    category: "Substitution Cipher",
+    question: "What is a Simple Substitution Cipher?",
+    answer: "A cipher where each letter of the plaintext is replaced by a corresponding, but different, letter based on a fixed key (a jumbled alphabet)."
+  },
+  {
+    id: 4,
+    category: "Substitution Cipher",
+    question: "How is a Substitution key different from a Caesar key?",
+    answer: "A Caesar key is one number (the shift), while a Substitution key is a 26-letter string representing the entire jumbled alphabet."
+  },
+
+  // 3. Vigenère
+  {
+    id: 5,
+    category: "Vigenère Cipher",
+    question: "What is a Vigenère Cipher?",
+    answer: "A polyalphabetic substitution cipher that uses a repeating keyword to determine the shift for each letter."
+  },
+  {
+    id: 6,
+    category: "Vigenère Cipher",
+    question: "Why is Vigenère stronger than Caesar?",
+    answer: "It uses multiple shifts (one for each letter in the key), which hides letter frequencies and protects against simple frequency analysis."
+  },
+
+  // 4. Hill
+  {
+    id: 7,
+    category: "Hill Cipher",
+    question: "What is a Hill Cipher?",
+    answer: "A polyalphabetic cipher that encrypts blocks of letters (digraphs, trigraphs) at a time using matrix multiplication."
+  },
+  {
+    id: 8,
+    category: "Hill Cipher",
+    question: "What mathematical operation is required to decrypt a Hill Cipher?",
+    answer: "Matrix Inversion. The decryption key is the inverse of the encryption matrix, calculated modulo 26."
+  },
+
+  // 5. One-Time Pad (OTP)
+  {
+    id: 9,
+    category: "One-Time Pad (OTP)",
+    question: "What is a One-Time Pad (OTP)?",
+    answer: "An encryption technique that combines plaintext with a random key. It is theoretically unbreakable if used correctly."
+  },
+  {
+    id: 10,
+    category: "One-Time Pad (OTP)",
+    question: "What are the 3 strict rules for an OTP to be secure?",
+    answer: "The key must be: (1) truly random, (2) at least as long as the message, and (3) never, ever reused."
+  },
+
+  // 6. DES
+  {
+    id: 11,
+    category: "DES",
+    question: "What is DES (Data Encryption Standard)?",
+    answer: "A symmetric-key block cipher with a 64-bit block size and a 56-bit key. It is now considered insecure due to its small key size."
+  },
+  {
+    id: 12,
+    category: "DES",
+    question: "What is the core structure of DES called?",
+    answer: "A 16-round Feistel Network. This structure splits the data block into two halves and applies operations in rounds."
+  },
+
+  // 7. 3DES (Triple DES)
+  {
+    id: 13,
+    category: "3DES (Triple DES)",
+    question: "How does 3DES work?",
+    answer: "It applies the DES algorithm three times to each data block (Encrypt-Decrypt-Encrypt) using two or three different keys."
+  },
+  {
+    id: 14,
+    category: "3DES (Triple DES)",
+    question: "Why was 3DES created?",
+    answer: "To extend the life of DES by drastically increasing the key length (to 112 or 168 bits), making it resistant to brute-force attacks."
+  },
+
+  // 8. PRESENT
+  {
+    id: 15,
+    category: "PRESENT",
+    question: "What is the PRESENT cipher designed for?",
+    answer: "It's a 'lightweight' block cipher designed for resource-constrained devices like RFID tags, IoT sensors, and smart cards."
+  },
+  {
+    id: 16,
+    category: "PRESENT",
+    question: "What is the structure of PRESENT?",
+    answer: "A 31-round SP-Network (Substitution-Permutation Network). It has a 64-bit block size and supports 80-bit or 128-bit keys."
+  },
+
+  // 9. AES
+  {
+    id: 17,
+    category: "AES",
+    question: "What is AES (Advanced Encryption Standard)?",
+    answer: "The current symmetric-key encryption standard used worldwide by governments and corporations. It is a 128-bit block cipher."
+  },
+  {
+    id: 18,
+    category: "AES",
+    question: "What are the four operations in an AES round?",
+    answer: "1. SubBytes (S-box substitution) \n 2. ShiftRows (Permutation) \n 3. MixColumns (Matrix math) \n 4. AddRoundKey (XOR with key)"
+  },
+
+  // 10. Secure Hash (SHA-256)
+  {
+    id: 19,
+    category: "Secure Hash (SHA-256)",
+    question: "What is SHA-256?",
+    answer: "A one-way cryptographic hash function that produces a fixed-size 256-bit (32-byte) 'digest' from any input."
+  },
+  {
+    id: 20,
+    category: "Secure Hash (SHA-256)",
+    question: "What does 'one-way' mean for a hash function?",
+    answer: "It is easy to compute the hash from the input, but it is computationally infeasible to find the original input just by looking at the hash."
+  }
+];
+//flashcards 
+
 
 const CHALLENGES = [
   {
@@ -292,22 +442,40 @@ function initializeEventListeners() {
 function switchTab(tab) {
   activeTab = tab;
 
-  // Update tab content visibility
+  // 1. Update tab content visibility
   Object.keys(elements.tabs).forEach((key) => {
-    elements.tabs[key].classList.toggle("active", key === tab);
+    if (elements.tabs[key]) {
+        elements.tabs[key].classList.toggle("active", key === tab);
+    }
   });
 
-  // Update nav button states
+  // 2. Update nav button states
   elements.navButtons.forEach((btn) => {
     const btnTab = btn.getAttribute("data-tab");
     btn.classList.toggle("active", btnTab === tab);
   });
 
-  // Render content based on tab
+  // 3. NEW: HIDE CHAT IF NOT ON HOME
+  const chatButton = document.getElementById("chatToggle");
+  const chatWindow = document.getElementById("chatWindow");
+
+  if (tab === "home") {
+      // We are on Home: Show the button
+      if(chatButton) chatButton.classList.remove("hidden");
+  } else {
+      // We are NOT on Home: Hide the button AND the window
+      if(chatButton) chatButton.classList.add("hidden");
+      if(chatWindow) chatWindow.classList.add("hidden");
+  }
+
+  // 4. Render content based on tab
   if (tab === "tools") {
+    updateCipherButtonStyles();
     renderCipherTool();
   } else if (tab === "challenges") {
     renderChallenges();
+  } else if (tab === "learn") {
+    renderLearnPage();
   }
 }
 
@@ -340,6 +508,27 @@ function renderHomePage() {
 }
 
 // --- CIPHER TOOL RENDERING ---
+
+/**
+ * Updates the 'active' class on cipher buttons without re-rendering the whole toolbar.
+ * This fixes the sticky highlight bug.
+ */
+function updateCipherButtonStyles() {
+    // 1. Remove 'active' class from ALL buttons
+    document.querySelectorAll(".cipher-btn").forEach((btn) => {
+        btn.classList.remove("active");
+    });
+
+    // 2. Add 'active' class to the CURRENTLY selected cipher button
+    const newActiveBtn = document.querySelector(
+        // Selects the button with the matching data-cipher attribute
+        `.cipher-btn[data-cipher="${activeCipher}"]`
+    );
+    if (newActiveBtn) {
+        newActiveBtn.classList.add("active");
+    }
+}
+
 function renderCipherButtons() {
   if (!elements.cipherButtons) return;
 
@@ -359,8 +548,9 @@ function renderCipherButtons() {
     btn.addEventListener("click", () => {
       const cipherId = btn.getAttribute("data-cipher");
       activeCipher = cipherId;
-      renderCipherButtons();
+      updateCipherButtonStyles(); // Calls the new function to clean the highlights
       renderCipherTool();
+      
     });
   });
 }
@@ -370,8 +560,17 @@ function renderCipherTool() {
   if (!cipher || !elements.cipherTool) return;
 
   const isHash = activeCipher === "securehash";
+  // Check if this cipher needs frequency analysis
+  const showFreq = RELEVANT_CIPHERS_FOR_FREQ.includes(activeCipher);
 
-  elements.cipherTool.innerHTML = `
+  // 1. Destroy existing chart if switching tools to prevent memory leaks
+  if (freqChartInstance) {
+      freqChartInstance.destroy();
+      freqChartInstance = null;
+  }
+
+  // 2. Render main tool interface
+  let htmlContent = `
         <div class="tool-section">
             <div class="tool-header">
                 <h2>${cipher.name}</h2>
@@ -381,7 +580,6 @@ function renderCipherTool() {
             </div>
             
             <div class="tool-grid">
-                <!-- Input Section -->
                 <div class="input-section">
                     <h3>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -400,9 +598,7 @@ function renderCipherTool() {
                             </svg>
                             ${isHash ? "Generate Hash" : "Encrypt"}
                         </button>
-                        <button id="decryptBtn" class="btn-decrypt" ${
-                          isHash ? "disabled" : ""
-                        }>
+                        <button id="decryptBtn" class="btn-decrypt" ${isHash ? "disabled" : ""}>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                 <path d="M7 11V7a5 5 0 0 1 5 5"></path>
@@ -412,7 +608,6 @@ function renderCipherTool() {
                     </div>
                 </div>
                 
-                <!-- Output Section -->
                 <div class="output-section">
                     <h3>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -440,7 +635,6 @@ function renderCipherTool() {
                     </div>
                 </div>
                 
-                <!-- Info Section -->
                 <div class="visualization-box">
                     <h3 class="viz-title">Cipher Information</h3>
                     <p><strong>Category:</strong> ${cipher.category}</p>
@@ -451,8 +645,27 @@ function renderCipherTool() {
         </div>
     `;
 
-  // Attach event listeners
+  // 3. Append Frequency Analysis Section IF relevant
+  if (showFreq) {
+      htmlContent += `
+        <div class="freq-section tool-section" style="margin-top: 1.5rem;">
+            <h3>Frequency Analysis</h3>
+            <div class="chart-container" style="position: relative; height: 250px; width: 100%;">
+                <canvas id="freqChart"></canvas>
+            </div>
+        </div>
+      `;
+  }
+
+  // 4. Set HTML and attach listeners
+  elements.cipherTool.innerHTML = htmlContent;
   attachCipherToolListeners();
+
+  // 5. Initialize chart with empty data if showing
+  if (showFreq) {
+     // Small delay to ensure DOM is ready
+     setTimeout(() => updateFrequencyChart(""), 50);
+  }
 }
 
 function getKeyInputHTML(cipher) {
@@ -520,7 +733,8 @@ function getKeyInputHTML(cipher) {
     id === "hill" ||
     id === "des" ||
     id === "3des" ||
-    id === "aes"
+    id === "aes" ||
+    id==="present"
   ) {
     return `
             <div class="key-input-group">
@@ -691,8 +905,16 @@ async function performCipherOperation(operation, text, key, outputElement) {
     // Display result
     setTimeout(() => {
       outputElement.classList.remove("animating");
-      outputElement.textContent =
-        data.data || data.error || "Operation completed";
+      
+      // 1. Capture the result text so we can use it for both the box and the chart
+      const resultText = data.data || data.error || "Operation completed";
+      outputElement.textContent = resultText;
+
+      // 2. NEW: Update the Frequency Chart if this cipher supports it
+      if (typeof RELEVANT_CIPHERS_FOR_FREQ !== 'undefined' && RELEVANT_CIPHERS_FOR_FREQ.includes(activeCipher)) {
+         updateFrequencyChart(resultText);
+      }
+
     }, 600);
   } catch (error) {
     console.error("Cipher operation error:", error);
@@ -1050,6 +1272,234 @@ function renderChatMessages() {
   // Scroll to bottom
   elements.chatMessages.scrollTop = elements.chatMessages.scrollHeight;
 }
+
+//flashcards
+// ... after renderChallenges ...
+
+// === ADD THIS SECTION ===
+// --- LEARN / FLASHCARD RENDERING ---
+function renderLearnPage() {
+    const container = elements.tabs.learn;
+    if (!container) return;
+
+    // Only render the structure if it doesn't exist yet
+    if (!document.getElementById('flashcardWrapper')) {
+        container.innerHTML = `
+            <div class="learn-header">
+                <h2 class="section-title">Crypto Knowledge Flashcards</h2>
+                <p>Test your understanding of cryptographic concepts.</p>
+            </div>
+            <div id="flashcardWrapper" class="flashcard-wrapper">
+                <div class="flashcard-scene">
+                    <div class="flashcard" id="activeFlashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <div class="card-category" id="cardCategory"></div>
+                            <div class="card-content" id="cardQuestion"></div>
+                            <div class="card-instruction">Click to Flip</div>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <div class="card-label">Answer:</div>
+                            <div class="card-content" id="cardAnswer"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button id="prevCard" class="nav-btn-circle">←</button>
+                    <div class="card-counter" id="cardCounter">1 / ${FLASHCARDS.length}</div>
+                    <button id="nextCard" class="nav-btn-circle">→</button>
+                </div>
+            </div>
+        `;
+        attachFlashcardListeners();
+    }
+    updateFlashcardContent();
+}
+
+function updateFlashcardContent() {
+    const card = FLASHCARDS[activeFlashcardIndex];
+    const flashcardEl = document.getElementById('activeFlashcard');
+    
+    // Reset to front face
+    isFlashcardFlipped = false;
+    flashcardEl.classList.remove('is-flipped');
+    
+    // Slight delay to allow flip animation to reset
+    setTimeout(() => {
+        document.getElementById('cardCategory').textContent = card.category;
+        document.getElementById('cardQuestion').textContent = card.question;
+        document.getElementById('cardAnswer').textContent = card.answer;
+        document.getElementById('cardCounter').textContent = `${activeFlashcardIndex + 1} / ${FLASHCARDS.length}`;
+    }, 150);
+}
+
+function attachFlashcardListeners() {
+    const card = document.getElementById('activeFlashcard');
+    const prev = document.getElementById('prevCard');
+    const next = document.getElementById('nextCard');
+    
+    // 1. Click to Flip
+    card.addEventListener('click', () => {
+        isFlashcardFlipped = !isFlashcardFlipped;
+        card.classList.toggle('is-flipped');
+    });
+    
+    // 2. Mouse/Touch Navigation
+    prev.addEventListener('click', () => {
+        if (activeFlashcardIndex > 0) {
+            activeFlashcardIndex--;
+            updateFlashcardContent();
+        }
+    });
+    
+    next.addEventListener('click', () => {
+        if (activeFlashcardIndex < FLASHCARDS.length - 1) {
+            activeFlashcardIndex++;
+            updateFlashcardContent();
+        }
+    });
+
+    // 3. KEYBOARD SUPPORT (New Code)
+    document.addEventListener('keydown', (e) => {
+        // Safety Check: Only run this if we are actively looking at the Flashcards
+        if (activeTab !== 'learn') return;
+        
+        // Safety Check: Don't flip cards if user is typing in the Chat
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        // Right Arrow -> Next Card
+        if (e.key === 'ArrowRight') {
+            if (activeFlashcardIndex < FLASHCARDS.length - 1) {
+                activeFlashcardIndex++;
+                updateFlashcardContent();
+            }
+        }
+        
+        // Left Arrow -> Previous Card
+        else if (e.key === 'ArrowLeft') {
+            if (activeFlashcardIndex > 0) {
+                activeFlashcardIndex--;
+                updateFlashcardContent();
+            }
+        }
+
+        // Spacebar -> Flip Card (Bonus Feature)
+        else if (e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault(); // Stop page from scrolling down
+            isFlashcardFlipped = !isFlashcardFlipped;
+            const currentCard = document.getElementById('activeFlashcard');
+            if (currentCard) currentCard.classList.toggle('is-flipped');
+        }
+    });
+}
+
+//flashcards
+
+// ==================================================================
+// FREQUENCY ANALYSIS VISUALIZATION
+// ==================================================================
+
+const RELEVANT_CIPHERS_FOR_FREQ = ['caesar', 'vigenere', 'substitution'];
+
+/**
+ * Calculates letter frequencies % for a given text.
+ */
+function calculateFrequencies(text) {
+    const counts = {};
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    alphabet.forEach(l => counts[l] = 0);
+
+    if (!text) return alphabet.map(() => 0);
+
+    // Remove non-letters and convert to uppercase
+    const cleanText = text.toUpperCase().replace(/[^A-Z]/g, '');
+    const total = cleanText.length;
+
+    if (total === 0) return alphabet.map(() => 0);
+
+    for (const char of cleanText) {
+        counts[char]++;
+    }
+
+    // Return array of percentages corresponding to A-Z
+    return alphabet.map(l => (counts[l] / total * 100).toFixed(1));
+}
+
+/**
+ * Creates or updates the Chart.js instance.
+ */
+function updateFrequencyChart(text) {
+    const ctxCanvas = document.getElementById('freqChart');
+    if (!ctxCanvas) return; // Guard clause if element doesn't exist
+
+    const frequencies = calculateFrequencies(text);
+    const labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    // Standard English Frequencies (approximate %) for comparison
+    const englishFreq = [8.2, 1.5, 2.8, 4.3, 13, 2.2, 2, 6.1, 7, 0.15, 0.77, 4, 2.4, 6.7, 7.5, 1.9, 0.1, 6, 6.3, 9.1, 2.8, 0.98, 2.4, 0.15, 2, 0.07];
+
+    // If chart already exists, just update data to avoid flickering
+    if (freqChartInstance) {
+        freqChartInstance.data.datasets[0].data = frequencies;
+        freqChartInstance.update();
+    } else {
+        // Create brand new chart
+        const ctx = ctxCanvas.getContext('2d');
+        freqChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Current Text (%)',
+                        data: frequencies,
+                        backgroundColor: 'rgba(45, 143, 127, 0.7)', // Your Teal color
+                        borderColor: '#2d8f7f',
+                        borderWidth: 1,
+                        order: 2
+                    },
+                    {
+                        label: 'Standard English (%)',
+                        data: englishFreq,
+                        // Lighter gray line for comparison
+                        borderColor: 'rgba(148, 163, 184, 0.5)', 
+                        backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                        type: 'line', // Overlay line chart
+                        fill: true,
+                        pointRadius: 0,
+                        borderWidth: 2,
+                        order: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 500 // Faster animation
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: '#94a3b8' } // Legend text color
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: '#334155' } // Dark grid lines
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 16, // Cap Y-axis to keep bars readable
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: '#334155' }
+                    }
+                }
+            }
+        });
+    }
+}
+
+// ==================================================================
 
 // --- UTILITY FUNCTIONS ---
 function showNotification(message, type = "info") {
